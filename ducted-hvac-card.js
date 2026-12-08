@@ -6,7 +6,7 @@
  * Style verre, thème clair/sombre automatique, éditeur visuel. Fonctionne avec toute entité « climate ».
  */
 
-const CARD_VERSION = "1.5.0";
+const CARD_VERSION = "1.6.0";
 
 /* === NUANCE COMMUNE v2 (cartes Johan854) ===
  * Bloc identique dans toutes les cartes. Options : nuance, nuance_perso, intensite.
@@ -42,6 +42,7 @@ const GV_LABELS = { nuance: "Nuance de couleur", nuance_perso: "Couleur personna
 const DEFAULTS = {
   name: "",
   theme: "auto", nuance: "theme", intensite: 1, // auto | light | dark
+  embedded: false, // sans cadre ni fond (pour la carte chauffage-maison-card)
   info_entities: [],
   hp_entity: "", hp_threshold: 80,
   freecooling_entity: "", freecooling_target_entity: "", valve_open_entity: "", valve_closed_entity: "", outdoor_entity: "", outdoor_name: "Extérieur", valve_timeout: 90,
@@ -427,6 +428,7 @@ class DuctedHvacCard extends HTMLElement {
           --hv-heat:#e06a14; --hv-cool:#0f8fc4; --hv-auto:#2e9d4a; --hv-dry:#18978a; --hv-fan:#6c52d9; --hv-off:#8a8f9c;
           --hv-out:#14966a; --hv-warn:#c77a14; --hv-bad:#d23a3a;
         }
+        ha-card.emb { background:transparent !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:4px !important; }
         ha-card { display:flex; flex-direction:column; gap:12px; padding:16px; overflow:hidden; color:var(--hv-text);
           border-radius:24px; border:1px solid var(--hv-border); background:var(--hv-bg); box-shadow:var(--hv-shadow); }
         button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0; text-align:left; -webkit-tap-highlight-color:transparent; }
@@ -489,7 +491,7 @@ class DuctedHvacCard extends HTMLElement {
         @media (prefers-reduced-motion: reduce) { g.fan, .flow, .led, .vmove { animation:none; } }
         
       </style>
-      <ha-card class="${dark ? "dark" : "light"}" style="${gvStyle(this._config, dark)}">
+      <ha-card class="${dark ? "dark" : "light"}${this._config.embedded ? " emb" : ""}" style="${gvStyle(this._config, dark)}">
         <div class="head"><b>${esc(name)}</b><span class="state ${key === "unavailable" ? "off" : key}">${esc(stateLabel)}</span></div>
         <div class="panel m-${key}">
           <div class="art">${unitSvg(running, this._uid, svgData)}</div>

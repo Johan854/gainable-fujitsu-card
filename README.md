@@ -88,3 +88,6 @@ Le schéma affiche une prise d'air au-dessus de l'unité, la vanne (ouverte, fer
 hp_entity: sensor.esp_tableau_gainable_puissance
 hp_threshold: 80   # watts (80 par défaut)
 ```
+
+## Option `embedded` (v1.6.0)
+`embedded: true` affiche la carte sans cadre ni fond, pour l'intégrer dans la vue unique `chauffage-maison-card` (dépôt heating-regulation-card).
